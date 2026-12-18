@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><body style="font-family:Arial; padding:20px;">
+<a href="/">⬅ Back to Home</a>
+<h1>📦 My Orders</h1>
+<hr>
+{% for o in orders %}
+<div style="border:1px solid #ddd; padding:15px; border-radius:10px; margin:10px; background:white;">
+<p><b>{{ o.name }}</b> - {{ o.items }} items - <b style="color:green;">Rs. {{ o.total }}</b></p>
+<p style="color:green;">✅ Order Confirmed - Delivered Soon</p>
+</div>
+{% empty %}
+
+<a href="/" style="background:orange; color:white; padding:10px 20px; text-decoration:none; border-radius:8px;">Shop Now 🛍️</a>
+{% endfor %}
+<p>🚚 Status: <b>{{ o.status }}</b></p>
+<p>✅ Placed ➡️ 📦 Packed ➡️ 🚚 Shipped ➡️ 🏠 Delivered</p>
+{% if o.status == 'Packed' %}
+<p style="background:#fff3cd; padding:8px; border-radius:8px;">📦 Nee order pack avthundhi...</p>
+{% endif %}
+</body></html>

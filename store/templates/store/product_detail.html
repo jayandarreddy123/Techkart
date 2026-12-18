@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ product.name }}</title>
+</head>
+<body style="font-family:Arial; padding:20px;">
+
+<a href="/" style="text-decoration:none;">⬅ Back to Home</a>
+<a href="/cart/" style="float:right; text-decoration:none; font-size:18px;">🛒 Cart</a>
+<hr>
+
+<div style="display:flex; gap:30px;">
+  <img src="https://picsum.photos/seed/{{ product.name }}/600/400" style="width:500px; border-radius:10px;">
+
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p style="font-size:22px; color:green; font-weight:bold;">Rs. {{ product.price }}</p>
+    <p>⭐⭐⭐⭐⭐ (4.5) | 120 Ratings</p>
+    <p style="font-size:17px;">{{ product.description }}</p>
+    <p style="color:green;">✅ In Stock | Free Delivery</p>
+    <br>
+  </div>
+  <a href="/add-to-cart/{{ product.id }}/" style="background:orange; color:white; padding:10px 20px; text-decoration:none; border-radius:8px;">ADD TO CART</a>
+<a href="/buy-now/{{ product.id }}/" style="background:green; color:white; padding:10px 20px; text-decoration:none; border-radius:8px; margin-left:10px;">BUY NOW</a>
+</div>
+<h3>⭐ Reviews</h3>
+{% for r in reviews %}
+<p><b>{{ r.name }}</b> - {{ r.rating }}⭐<br>{{ r.comment }}</p>
+{% empty %}<p></p>{% endfor %}
+<form method="POST">{% csrf_token %}
+<select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+<input type="text" name="comment" placeholder="Nee review raayi..." required>
+<button>Submit Review</button></form>
+
+</body>
+</html>

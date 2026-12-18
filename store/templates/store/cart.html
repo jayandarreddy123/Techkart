@@ -1,0 +1,21 @@
+<h1 style="text-align:center;">Your Cart 🛒</h1>
+{% for item in items %}
+<div style="border:1px solid #ddd; padding:15px; margin:10px; display:flex; gap:15px; align-items:center;">
+  <img src="https://picsum.photos/seed/{{ item.product.name }}/400/250" style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
+  <div>
+    <h3>{{ item.product.name }} - Rs. {{ item.product.price }}</h3>
+    <p>
+  <a href="/cart/decrease/{{ item.product.id }}/" style="background:#ddd; padding:5px 12px; text-decoration:none; font-weight:bold; font-size:18px; border-radius:5px;">-</a>
+  <span style="margin:0 10px; font-weight:bold; font-size:18px;">{{ item.qty }}</span>
+  <a href="/cart/increase/{{ item.product.id }}/" style="background:#ddd; padding:5px 10px; text-decoration:none; font-weight:bold; font-size:18px; border-radius:5px;">+</a>
+  <span style="margin-left:15px;">Rs. {{ item.product.price }} x {{ item.qty }}</span>
+  <a href="/cart/remove/{{ item.product.id }}/" style="margin-left:15px; text-decoration:none; font-size:20px;">🗑️</a>
+</p>
+  </div>
+</div>
+{% empty %}
+<p style="text-align:center;">The Cart is empty</p>
+{% endfor %}
+<h2 style="text-align:center;">Total: Rs. {{ total }}</h2>
+<a href="/" style="display:block; text-align:center;">Continue Shopping</a>
+<a href="/checkout/" style="background:green; color:white; padding:12px 30px; text-decoration:none; border-radius:8px; font-size:18px; font-weight:bold;">CHECKOUT ➡️</a>

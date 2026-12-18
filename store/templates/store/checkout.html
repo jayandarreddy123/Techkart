@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><body style="font-family:Arial; padding:20px; max-width:600px; margin:auto;">
+<h1>Checkout 🛒</h1>
+{% for item in items %}
+<p>{{ item.product.name }} - Qty: {{ item.qty }} - Rs. {{ item.product.price }}</p>
+{% endfor %}
+<h2>Total: Rs. {{ total }}</h2>
+<hr>
+<form method="POST">{% csrf_token %}
+<p>Name: <br><input type="text" name="name" required style="width:100%; padding:10px;"></p>
+<p>Phone: <br><input type="text" name="phone" required style="width:100%; padding:10px;"></p>
+<p>Address: <br><textarea name="address" required style="width:100%; padding:10px;"></textarea></p>
+<p>Payment: <br><select style="width:100%; padding:10px;"><option>Cash on Delivery</option><option>UPI</option><option>Card</option></select></p>
+<input type="text" name="coupon" placeholder="Coupon Code - TECH10 try chey!">
+{% if discount %}<p style="color:green;">Coupon Applied! - Rs. {{ discount }} off 🎉</p>{% endif %}
+<br><button style="background:green; color:white; padding:12px 30px; font-size:18px; border:none; border-radius:8px; width:100%;">PLACE ORDER ✅</button>
+</form>
+</body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><body style="font-family:Arial; padding:20px;">
+<a href="/">⬅ Back to Home</a>
+<h1>❤️ My Wishlist</h1>
+<hr>
+{% for p in products %}
+<div style="border:1px solid #ddd; padding:15px; margin:10px; border-radius:10px; display:flex; gap:20px; align-items:center;">
+<img src="https://picsum.photos/seed/{{ p.name }}/200/150" style="width:150px; border-radius:8px;">
+<div>
+<h3>{{ p.name }}</h3>
+<p style="color:green; font-weight:bold;">Rs. {{ p.price }}</p>
+<a href="/add-to-cart/{{ p.id }}/" style="background:orange; color:white; padding:8px 20px; text-decoration:none; border-radius:5px;">🛒 Add to Cart</a>
+<a href="/wishlist/remove/{{ p.id }}/" style="margin-left:10px; text-decoration:none;">❌ Remove</a>
+</div>
+</div>
+{% empty %}
+<p></p>
+{% endfor %}
+</body></html>

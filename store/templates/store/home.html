@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TechKart - Best Tech Deals</title>
+
+{% load static %}
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="{% static 'store/css/responsive.css' %}">
+</head>
+<body style="font-family:Arial; margin:0; padding:0; background:#f5f5f5;">
+
+<!-- RESPONSIVE TOP NAV -->
+<div class="top-nav">
+
+    <h1>🛒 TechKart</h1>
+
+    <!-- HAMBURGER BUTTON -->
+    <button class="menu-toggle"
+            id="menuToggle"
+            onclick="toggleMenu()"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <!-- NAVIGATION LINKS -->
+    <div class="nav-links" id="navLinks">
+
+        <a href="/">🏠 Home</a>
+
+        <a href="/wishlist/">❤️ Wishlist</a>
+
+        <a href="/my-orders/">📦 My Orders</a>
+
+        <a href="/cart/">🛒 Cart</a>
+
+    </div>
+
+</div>
+
+<!-- SEARCH SECTION -->
+<div class="search-section">
+
+    <form method="GET" action="/" class="search-form">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search mobiles, laptops..."
+        >
+
+        <button type="submit">
+            Search 🔍
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- PRICE SORTING SECTION -->
+<div class="sort-links">
+
+    <a href="/?sort=low">
+        ⬇️ Price Low to High
+    </a>
+
+    <a href="/?sort=high">
+        ⬆️ Price High to Low
+    </a>
+
+</div>
+
+
+<!-- PRODUCT CATEGORIES SECTION -->
+<div class="category-links">
+
+    <a href="/">
+        All
+    </a>
+
+    <a href="/?category=Mobiles">
+        📱 Mobiles
+    </a>
+
+    <a href="/?category=Laptops">
+        💻 Laptops
+    </a>
+
+    <a href="/?category=TVs">
+        📺 TVs
+    </a>
+
+    <a href="/?category=Accessories">
+        🎧 Accessories
+    </a>
+
+</div>
+<!-- PRODUCTS -->
+<div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; padding:0 20px 30px;">
+
+{% for p in products %}
+<div style="background:white; width:280px; border-radius:12px; padding:15px; box-shadow:0 2px 8px #ddd; position:relative;">
+
+  <!-- HEART SYMBOL - TOP RIGHT -->
+<a href="/wishlist/add/{{ p.id }}/"
+   class="wishlist-top">
+    🤍
+</a>
+  <a href="/product/{{ p.id }}/">
+  <img src="{{ p.image }}" style="width:100%; height:180px; object-fit:cover;">
+  <p style="color:grey; font-size:13px; margin:8px 0 0;">{{ p.category }}</p>
+  <h3 style="margin:5px 0;">{{ p.name }}</h3>
+  <p style="color:#ff9900; margin:0;">⭐⭐⭐⭐⭐ (4.5)</p>
+  <p style="font-size:20px; font-weight:bold; color:green; margin:8px 0;">Rs. {{ p.price }}</p>
+
+  <div style="display:flex; gap:8px; align-items:center;">
+    <a href="/add-to-cart/{{ p.id }}/" onclick="addedMsg('{{ p.name }}')" style="background:orange; color:white; padding:8px 15px; text-decoration:none; border-radius:8px; display:inline-block; margin:3px;">Add to Cart</a>
+    <a href="/buy-now/{{ p.id }}/" style="background:green; color:white; padding:8px 15px; text-decoration:none; border-radius:8px;">BUY NOW</a>    
+    <a href="/wishlist/add/{{ p.id }}/" style="text-decoration:none; font-size:24px; background:#ffeef0; padding:8px 10px; border-radius:8px;">❤️</a>
+  </div>
+
+</div>
+{% empty %}
+<p>No products found babu!</p>
+{% endfor %}
+
+</div>
+<script>
+function searchProduct(){
+  let input = document.getElementById("searchBox").value.toLowerCase();
+  let cards = document.getElementsByClassName("product-card");
+  for(let i=0; i<cards.length; i++){
+    let name = cards[i].querySelector("h3").innerText.toLowerCase();
+    if(name.includes(input)){
+      cards[i].style.display = "block";
+    } else {
+      cards[i].style.display = "none";
+    }
+  }
+}
+
+function sortProducts(order){
+  let container = document.getElementById("product-list");
+  let cards = Array.from(container.getElementsByClassName("product-card"));
+  cards.sort(function(a,b){
+    let priceA = parseInt(a.getAttribute("data-price"));
+    let priceB = parseInt(b.getAttribute("data-price"));
+    if(order === "low") return priceA - priceB;
+    else return priceB - priceA;
+  });
+  cards.forEach(card => container.appendChild(card));
+}
+
+function addedMsg(name){
+  alert(name + " Added To Cart");
+}
+function toggleMenu() {
+
+    let menu = document.getElementById("navLinks");
+
+    let button = document.getElementById("menuToggle");
+
+    menu.classList.toggle("active");
+
+    let isOpen = menu.classList.contains("active");
+
+    button.innerHTML = isOpen ? "✖" : "☰";
+
+    button.setAttribute("aria-expanded", isOpen);
+
+}
+</script>
+</body>
+</html>
