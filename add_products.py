@@ -1,3 +1,10 @@
+import os
+import django
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'TechKart.settings')
+django.setup()
+
+from store.models import Product
 from store.models import Product
 
 data = [
